@@ -7,6 +7,7 @@ import json
 import math
 import plistlib
 from pathlib import Path
+from xml.sax.saxutils import escape as xml_escape
 
 ROOT = Path(__file__).resolve().parent.parent
 PALETTE_PATH = ROOT / "palette.json"
@@ -362,6 +363,386 @@ def build_konsole(v: dict) -> str:
     return "\n\n".join(sections) + "\n"
 
 
+def build_yazi_flavor_toml(v: dict) -> str:
+    a = v["ansi"]
+    is_dark = v["appearance"] == "dark"
+    bg = v["background"]
+    elev = v["bgElevated"]
+    sel = v["selection"]
+    fg = v["foreground"]
+    dim = a["brightBlack"]
+
+    # High-contrast pill ink & subtle chrome tailored per polarity
+    pill_fg = bg if is_dark else a["brightWhite"]
+    alt_bg = elev if is_dark else sel
+    alt_fg_blue = a["blue"] if is_dark else a["brightBlue"]
+    alt_fg_cyan = a["cyan"] if is_dark else a["brightCyan"]
+    alt_fg_red = a["red"] if is_dark else a["brightRed"]
+    border_fg = "#4B4E47" if is_dark else "#B5AEA0"
+    sep_fg = "#5E6159" if is_dark else "#9E9789"
+    find_fg = a["yellow"] if is_dark else a["brightYellow"]
+    progress_bg = elev if is_dark else a["white"]
+    spot_cell_bg = sel
+    spot_cell_fg = fg
+
+    return f'''# {v["name"]} — Yazi Flavor (Vellum Theme)
+# https://github.com/aaron256/vellum-theme
+
+# : Manager {{{{{{
+
+[mgr]
+cwd = {{ fg = "{a["cyan"]}", bold = true }}
+
+# Hovered (reversed guarantees WCAG AA+ contrast for every filetype)
+hovered         = {{ reversed = true }}
+preview_hovered = {{ underline = true }}
+
+# Find
+find_keyword  = {{ fg = "{find_fg}", bg = "{elev}", bold = true, italic = true, underline = true }}
+find_position = {{ fg = "{a["magenta"]}", bg = "reset", bold = true, italic = true }}
+
+# Marker
+marker_copied   = {{ fg = "{a["green"]}", bg = "{a["green"]}" }}
+marker_cut      = {{ fg = "{a["red"]}", bg = "{a["red"]}" }}
+marker_marked   = {{ fg = "{a["cyan"]}", bg = "{a["cyan"]}" }}
+marker_selected = {{ fg = "{a["yellow"]}", bg = "{a["yellow"]}" }}
+
+# Count
+count_copied   = {{ fg = "{pill_fg}", bg = "{a["green"]}", bold = true }}
+count_cut      = {{ fg = "{pill_fg}", bg = "{a["red"]}", bold = true }}
+count_selected = {{ fg = "{pill_fg}", bg = "{a["yellow"]}", bold = true }}
+
+# Border
+border_symbol = "│"
+border_style  = {{ fg = "{border_fg}" }}
+
+# : }}}}}}
+
+
+# : Tabs {{{{{{
+
+[tabs]
+active   = {{ fg = "{pill_fg}", bg = "{a["blue"]}", bold = true }}
+inactive = {{ fg = "{fg}", bg = "{elev}" }}
+
+# : }}}}}}
+
+
+# : Mode {{{{{{
+
+[mode]
+normal_main = {{ fg = "{pill_fg}", bg = "{a["blue"]}", bold = true }}
+normal_alt  = {{ fg = "{alt_fg_blue}", bg = "{alt_bg}", bold = true }}
+
+select_main = {{ fg = "{pill_fg}", bg = "{a["cyan"]}", bold = true }}
+select_alt  = {{ fg = "{alt_fg_cyan}", bg = "{alt_bg}", bold = true }}
+
+unset_main = {{ fg = "{pill_fg}", bg = "{a["red"]}", bold = true }}
+unset_alt  = {{ fg = "{alt_fg_red}", bg = "{elev}", bold = true }}
+
+# : }}}}}}
+
+
+# : Status bar {{{{{{
+
+[status]
+overall = {{ fg = "{fg}", bg = "{bg}" }}
+
+# Permissions
+perm_sep   = {{ fg = "{dim}" }}
+perm_type  = {{ fg = "{a["blue"]}" }}
+perm_read  = {{ fg = "{a["yellow"]}" }}
+perm_write = {{ fg = "{a["red"]}" }}
+perm_exec  = {{ fg = "{a["green"]}" }}
+
+# Progress
+progress_label  = {{ fg = "{fg}", bold = true }}
+progress_normal = {{ fg = "{a["green"]}", bg = "{progress_bg}" }}
+progress_error  = {{ fg = "{a["red"]}", bg = "{progress_bg}" }}
+
+# : }}}}}}
+
+
+# : Pick {{{{{{
+
+[pick]
+border   = {{ fg = "{a["blue"]}" }}
+active   = {{ fg = "{a["magenta"]}", bold = true }}
+inactive = {{ fg = "{fg}" }}
+
+# : }}}}}}
+
+
+# : Input {{{{{{
+
+[input]
+border   = {{ fg = "{a["blue"]}" }}
+title    = {{ fg = "{fg}", bold = true }}
+value    = {{ fg = "{fg}" }}
+selected = {{ reversed = true }}
+
+# : }}}}}}
+
+
+# : Confirm {{{{{{
+
+[confirm]
+border  = {{ fg = "{a["blue"]}" }}
+title   = {{ fg = "{a["blue"]}", bold = true }}
+content = {{ fg = "{fg}" }}
+list    = {{ fg = "{fg}" }}
+btn_yes = {{ reversed = true, bold = true }}
+btn_no  = {{ fg = "{fg}" }}
+
+# : }}}}}}
+
+
+# : Completion {{{{{{
+
+[cmp]
+border   = {{ fg = "{a["blue"]}" }}
+active   = {{ fg = "{fg}", bg = "{sel}", bold = true }}
+inactive = {{ fg = "{fg}" }}
+
+# : }}}}}}
+
+
+# : Tasks {{{{{{
+
+[tasks]
+border  = {{ fg = "{a["blue"]}" }}
+title   = {{ fg = "{fg}", bold = true }}
+hovered = {{ fg = "{a["magenta"]}", bold = true }}
+
+# : }}}}}}
+
+
+# : Which {{{{{{
+
+[which]
+cols            = 3
+mask            = {{ bg = "{elev}" }}
+cand            = {{ fg = "{a["cyan"]}", bold = true }}
+rest            = {{ fg = "{dim}" }}
+desc            = {{ fg = "{fg}" }}
+separator       = "  "
+separator_style = {{ fg = "{sep_fg}" }}
+
+# : }}}}}}
+
+
+# : Help {{{{{{
+
+[help]
+on      = {{ fg = "{a["cyan"]}", bold = true }}
+run     = {{ fg = "{a["magenta"]}" }}
+desc    = {{ fg = "{fg}" }}
+hovered = {{ reversed = true, bold = true }}
+footer  = {{ fg = "{pill_fg}", bg = "{a["blue"]}" }}
+
+# : }}}}}}
+
+
+# : Spotter {{{{{{
+
+[spot]
+border   = {{ fg = "{a["blue"]}" }}
+title    = {{ fg = "{a["blue"]}", bold = true }}
+tbl_col  = {{ fg = "{a["cyan"]}", bold = true }}
+tbl_cell = {{ fg = "{spot_cell_fg}", bg = "{spot_cell_bg}", bold = true }}
+
+# : }}}}}}
+
+
+# : Notification {{{{{{
+
+[notify]
+title_info  = {{ fg = "{a["green"]}", bold = true }}
+title_warn  = {{ fg = "{a["yellow"]}", bold = true }}
+title_error = {{ fg = "{a["red"]}", bold = true }}
+
+# : }}}}}}
+
+
+# : File-specific styles {{{{{{
+
+[filetype]
+rules = [
+	# Image
+	{{ mime = "**/image/*", fg = "{a["cyan"]}" }},
+	# Media
+	{{ mime = "**/{{audio,video}}/*", fg = "{a["yellow"]}" }},
+	# Archive
+	{{ mime = "**/application/{{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}}", fg = "{a["magenta"]}" }},
+	# Document
+	{{ mime = "**/application/{{pdf,doc,rtf}}", fg = "{a["green"]}" }},
+	# Virtual file system
+	{{ mime = "vfs/{{absent,stale}}", fg = "{dim}" }},
+	# Special / broken
+	{{ url = "*", is = "orphan", fg = "{a["red"]}" }},
+	{{ url = "*", is = "exec", fg = "{a["green"]}" }},
+	# Fallback
+	{{ url = "*", fg = "{fg}" }},
+	{{ url = "*/", fg = "{a["blue"]}" }},
+]
+
+# : }}}}}}
+
+
+# : Icons {{{{{{
+
+[icon]
+dirs = [
+	{{ name = ".config", text = "", fg = "{a["magenta"]}" }},
+	{{ name = ".git", text = "", fg = "{a["cyan"]}" }},
+	{{ name = ".github", text = "", fg = "{a["blue"]}" }},
+	{{ name = ".npm", text = "", fg = "{a["blue"]}" }},
+	{{ name = "Desktop", text = "", fg = "{a["cyan"]}" }},
+	{{ name = "Development", text = "", fg = "{a["cyan"]}" }},
+	{{ name = "Documents", text = "", fg = "{a["cyan"]}" }},
+	{{ name = "Downloads", text = "", fg = "{a["cyan"]}" }},
+	{{ name = "Library", text = "", fg = "{a["cyan"]}" }},
+	{{ name = "Movies", text = "", fg = "{a["cyan"]}" }},
+	{{ name = "Music", text = "", fg = "{a["cyan"]}" }},
+	{{ name = "Pictures", text = "", fg = "{a["cyan"]}" }},
+	{{ name = "Public", text = "", fg = "{a["cyan"]}" }},
+	{{ name = "Videos", text = "", fg = "{a["cyan"]}" }},
+]
+conds = [
+	# Special files
+	{{ if = "orphan", text = "", fg = "{a["red"]}" }},
+	{{ if = "link", text = "", fg = "{dim}" }},
+	{{ if = "block", text = "", fg = "{a["yellow"]}" }},
+	{{ if = "char", text = "", fg = "{a["yellow"]}" }},
+	{{ if = "fifo", text = "", fg = "{a["yellow"]}" }},
+	{{ if = "sock", text = "", fg = "{a["yellow"]}" }},
+	{{ if = "sticky", text = "", fg = "{a["magenta"]}" }},
+	{{ if = "dummy", text = "", fg = "{a["red"]}" }},
+
+	# Fallback
+	{{ if = "dir & hovered", text = "", fg = "{a["blue"]}" }},
+	{{ if = "dir", text = "", fg = "{a["blue"]}" }},
+	{{ if = "exec", text = "", fg = "{a["green"]}" }},
+	{{ if = "!dir", text = "", fg = "{fg}" }},
+]
+
+# : }}}}}}
+'''
+
+
+def build_yazi_tmtheme(v: dict) -> str:
+    a = v["ansi"]
+    is_dark = v["appearance"] == "dark"
+    sem_class = "theme.dark.vellum-dark" if is_dark else "theme.light.vellum-light"
+    uuid = (
+        "4f9c2a60-7f0d-4f6a-a1d8-0a91b2e10001"
+        if is_dark
+        else "4f9c2a60-7f0d-4f6a-a1d8-0a91b2e10002"
+    )
+    fg = v["foreground"]
+    bg = v["background"]
+    elev = v["bgElevated"]
+    sel = v["selection"]
+    dim = a["brightBlack"]
+    type_fg = a["brightYellow"] if is_dark else a["brightYellow"]
+    key_fg = a["cyan"]
+    op_fg = a["cyan"]
+    punct_fg = dim
+
+    rules = [
+        ("Text & Source", "text, source, variable.other.readwrite, punctuation.definition.variable", fg, ""),
+        ("Comments", "comment, punctuation.definition.comment", dim, "italic"),
+        ("Punctuation", "punctuation, punctuation.separator, punctuation.terminator, punctuation.section", punct_fg, ""),
+        ("Strings", "string, string.quoted, punctuation.definition.string", a["green"], ""),
+        ("String Escapes & Regex", "constant.character.escape, string.regexp", a["magenta"], ""),
+        ("Numbers, Booleans & Constants", "constant.numeric, constant.language, variable.other.constant, entity.name.constant, keyword.other.unit", a["yellow"], ""),
+        ("Keywords & Storage", "keyword, keyword.control, keyword.operator.word, storage.type, storage.modifier, punctuation.definition.keyword", a["magenta"], ""),
+        ("Operators", "keyword.operator, keyword.operator.assignment, keyword.operator.arithmetic, keyword.operator.logical", op_fg, ""),
+        ("Functions & Methods", "entity.name.function, meta.function-call, support.function, variable.function", a["blue"], ""),
+        ("Types & Classes", "entity.name.type, entity.name.class, entity.name.struct, entity.name.enum, entity.other.inherited-class, support.type, support.class, storage.type.primitive", type_fg, ""),
+        ("Properties, Keys & Tags (TOML/JSON/YAML/HTML)", "entity.name.tag, entity.other.attribute-name, support.type.property-name, meta.object-literal.key, meta.mapping.key, variable.other.property, variable.other.member, entity.name.section", key_fg, ""),
+        ("Parameters & Builtin Variables", "variable.parameter, variable.language, variable.language.this, variable.language.self", a["red"], "italic"),
+        ("Markdown Headings", "markup.heading, entity.name.section.markdown, punctuation.definition.heading", a["blue"], "bold"),
+        ("Markdown Bold", "markup.bold", a["yellow"], "bold"),
+        ("Markdown Italic", "markup.italic", a["magenta"], "italic"),
+        ("Markdown Code", "markup.inline.raw, markup.raw.block, markup.fenced_code", a["green"], ""),
+        ("Markdown Links & URLs", "markup.underline.link, string.other.link", a["cyan"], "underline"),
+        ("Markdown Lists & Quotes", "punctuation.definition.list, markup.quote", a["yellow"], ""),
+        ("Diff Inserted", "markup.inserted, meta.diff.header.to-file", a["green"], ""),
+        ("Diff Deleted", "markup.deleted, meta.diff.header.from-file", a["red"], ""),
+        ("Diff Changed & Range", "markup.changed, meta.diff.range", a["cyan"], ""),
+        ("Invalid & Error", "invalid, invalid.illegal", a["red"], "underline"),
+        ("Deprecated", "invalid.deprecated", a["yellow"], "italic"),
+    ]
+
+    rule_blocks = []
+    for name, scope, color, style in rules:
+        style_xml = (
+            f"\n          <key>fontStyle</key>\n          <string>{xml_escape(style)}</string>"
+            if style
+            else ""
+        )
+        rule_blocks.append(
+            f"""      <dict>
+        <key>name</key>
+        <string>{xml_escape(name)}</string>
+        <key>scope</key>
+        <string>{xml_escape(scope)}</string>
+        <key>settings</key>
+        <dict>
+          <key>foreground</key>
+          <string>{color}</string>{style_xml}
+        </dict>
+      </dict>"""
+        )
+
+    joined_rules = "\n".join(rule_blocks)
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <key>name</key>
+    <string>{xml_escape(v["name"])}</string>
+    <key>semanticClass</key>
+    <string>{sem_class}</string>
+    <key>uuid</key>
+    <string>{uuid}</string>
+    <key>author</key>
+    <string>aaron256</string>
+    <key>colorSpaceName</key>
+    <string>sRGB</string>
+    <key>settings</key>
+    <array>
+      <dict>
+        <key>settings</key>
+        <dict>
+          <key>background</key>
+          <string>{bg}</string>
+          <key>foreground</key>
+          <string>{fg}</string>
+          <key>caret</key>
+          <string>{v["cursor"]}</string>
+          <key>lineHighlight</key>
+          <string>{elev}</string>
+          <key>selection</key>
+          <string>{sel}</string>
+          <key>invisibles</key>
+          <string>{dim}</string>
+          <key>gutterForeground</key>
+          <string>{dim}</string>
+          <key>findHighlight</key>
+          <string>{sel}</string>
+          <key>misspelling</key>
+          <string>{a["red"]}</string>
+        </dict>
+      </dict>
+{joined_rules}
+    </array>
+  </dict>
+</plist>
+"""
+
+
 def verify_palette(data: dict) -> None:
     print("=== Contrast Verification (WCAG 2.1 & APCA Lc) ===")
     for variant_key, v in data["variants"].items():
@@ -423,6 +804,10 @@ def main() -> None:
             THEMES_DIR / "konsole" / f"{konsole_name}.colorscheme",
             build_konsole(v),
         )
+
+        yazi_dir = THEMES_DIR / "yazi" / f"{slug}.yazi"
+        write_text(yazi_dir / "flavor.toml", build_yazi_flavor_toml(v))
+        write_text(yazi_dir / "tmtheme.xml", build_yazi_tmtheme(v))
 
     write_text(
         THEMES_DIR / "windows-terminal" / "vellum-schemes.json",

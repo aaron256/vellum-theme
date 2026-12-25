@@ -1,0 +1,242 @@
+# Vellum Dark — Yazi Flavor (Vellum Theme)
+# https://github.com/aaron256/vellum-theme
+
+# : Manager {{{
+
+[mgr]
+cwd = { fg = "#68C2C2", bold = true }
+
+# Hovered (reversed guarantees WCAG AA+ contrast for every filetype)
+hovered         = { reversed = true }
+preview_hovered = { underline = true }
+
+# Find
+find_keyword  = { fg = "#DEB96B", bg = "#252724", bold = true, italic = true, underline = true }
+find_position = { fg = "#CC96CE", bg = "reset", bold = true, italic = true }
+
+# Marker
+marker_copied   = { fg = "#92BF7E", bg = "#92BF7E" }
+marker_cut      = { fg = "#E6837A", bg = "#E6837A" }
+marker_marked   = { fg = "#68C2C2", bg = "#68C2C2" }
+marker_selected = { fg = "#DEB96B", bg = "#DEB96B" }
+
+# Count
+count_copied   = { fg = "#1C1D1B", bg = "#92BF7E", bold = true }
+count_cut      = { fg = "#1C1D1B", bg = "#E6837A", bold = true }
+count_selected = { fg = "#1C1D1B", bg = "#DEB96B", bold = true }
+
+# Border
+border_symbol = "│"
+border_style  = { fg = "#4B4E47" }
+
+# : }}}
+
+
+# : Tabs {{{
+
+[tabs]
+active   = { fg = "#1C1D1B", bg = "#7CAEE4", bold = true }
+inactive = { fg = "#DCD8CF", bg = "#252724" }
+
+# : }}}
+
+
+# : Mode {{{
+
+[mode]
+normal_main = { fg = "#1C1D1B", bg = "#7CAEE4", bold = true }
+normal_alt  = { fg = "#7CAEE4", bg = "#252724", bold = true }
+
+select_main = { fg = "#1C1D1B", bg = "#68C2C2", bold = true }
+select_alt  = { fg = "#68C2C2", bg = "#252724", bold = true }
+
+unset_main = { fg = "#1C1D1B", bg = "#E6837A", bold = true }
+unset_alt  = { fg = "#E6837A", bg = "#252724", bold = true }
+
+# : }}}
+
+
+# : Status bar {{{
+
+[status]
+overall = { fg = "#DCD8CF", bg = "#1C1D1B" }
+
+# Permissions
+perm_sep   = { fg = "#8D8B82" }
+perm_type  = { fg = "#7CAEE4" }
+perm_read  = { fg = "#DEB96B" }
+perm_write = { fg = "#E6837A" }
+perm_exec  = { fg = "#92BF7E" }
+
+# Progress
+progress_label  = { fg = "#DCD8CF", bold = true }
+progress_normal = { fg = "#92BF7E", bg = "#252724" }
+progress_error  = { fg = "#E6837A", bg = "#252724" }
+
+# : }}}
+
+
+# : Pick {{{
+
+[pick]
+border   = { fg = "#7CAEE4" }
+active   = { fg = "#CC96CE", bold = true }
+inactive = { fg = "#DCD8CF" }
+
+# : }}}
+
+
+# : Input {{{
+
+[input]
+border   = { fg = "#7CAEE4" }
+title    = { fg = "#DCD8CF", bold = true }
+value    = { fg = "#DCD8CF" }
+selected = { reversed = true }
+
+# : }}}
+
+
+# : Confirm {{{
+
+[confirm]
+border  = { fg = "#7CAEE4" }
+title   = { fg = "#7CAEE4", bold = true }
+content = { fg = "#DCD8CF" }
+list    = { fg = "#DCD8CF" }
+btn_yes = { reversed = true, bold = true }
+btn_no  = { fg = "#DCD8CF" }
+
+# : }}}
+
+
+# : Completion {{{
+
+[cmp]
+border   = { fg = "#7CAEE4" }
+active   = { fg = "#DCD8CF", bg = "#2C383C", bold = true }
+inactive = { fg = "#DCD8CF" }
+
+# : }}}
+
+
+# : Tasks {{{
+
+[tasks]
+border  = { fg = "#7CAEE4" }
+title   = { fg = "#DCD8CF", bold = true }
+hovered = { fg = "#CC96CE", bold = true }
+
+# : }}}
+
+
+# : Which {{{
+
+[which]
+cols            = 3
+mask            = { bg = "#252724" }
+cand            = { fg = "#68C2C2", bold = true }
+rest            = { fg = "#8D8B82" }
+desc            = { fg = "#DCD8CF" }
+separator       = "  "
+separator_style = { fg = "#5E6159" }
+
+# : }}}
+
+
+# : Help {{{
+
+[help]
+on      = { fg = "#68C2C2", bold = true }
+run     = { fg = "#CC96CE" }
+desc    = { fg = "#DCD8CF" }
+hovered = { reversed = true, bold = true }
+footer  = { fg = "#1C1D1B", bg = "#7CAEE4" }
+
+# : }}}
+
+
+# : Spotter {{{
+
+[spot]
+border   = { fg = "#7CAEE4" }
+title    = { fg = "#7CAEE4", bold = true }
+tbl_col  = { fg = "#68C2C2", bold = true }
+tbl_cell = { fg = "#DCD8CF", bg = "#2C383C", bold = true }
+
+# : }}}
+
+
+# : Notification {{{
+
+[notify]
+title_info  = { fg = "#92BF7E", bold = true }
+title_warn  = { fg = "#DEB96B", bold = true }
+title_error = { fg = "#E6837A", bold = true }
+
+# : }}}
+
+
+# : File-specific styles {{{
+
+[filetype]
+rules = [
+	# Image
+	{ mime = "**/image/*", fg = "#68C2C2" },
+	# Media
+	{ mime = "**/{audio,video}/*", fg = "#DEB96B" },
+	# Archive
+	{ mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#CC96CE" },
+	# Document
+	{ mime = "**/application/{pdf,doc,rtf}", fg = "#92BF7E" },
+	# Virtual file system
+	{ mime = "vfs/{absent,stale}", fg = "#8D8B82" },
+	# Special / broken
+	{ url = "*", is = "orphan", fg = "#E6837A" },
+	{ url = "*", is = "exec", fg = "#92BF7E" },
+	# Fallback
+	{ url = "*", fg = "#DCD8CF" },
+	{ url = "*/", fg = "#7CAEE4" },
+]
+
+# : }}}
+
+
+# : Icons {{{
+
+[icon]
+dirs = [
+	{ name = ".config", text = "", fg = "#CC96CE" },
+	{ name = ".git", text = "", fg = "#68C2C2" },
+	{ name = ".github", text = "", fg = "#7CAEE4" },
+	{ name = ".npm", text = "", fg = "#7CAEE4" },
+	{ name = "Desktop", text = "", fg = "#68C2C2" },
+	{ name = "Development", text = "", fg = "#68C2C2" },
+	{ name = "Documents", text = "", fg = "#68C2C2" },
+	{ name = "Downloads", text = "", fg = "#68C2C2" },
+	{ name = "Library", text = "", fg = "#68C2C2" },
+	{ name = "Movies", text = "", fg = "#68C2C2" },
+	{ name = "Music", text = "", fg = "#68C2C2" },
+	{ name = "Pictures", text = "", fg = "#68C2C2" },
+	{ name = "Public", text = "", fg = "#68C2C2" },
+	{ name = "Videos", text = "", fg = "#68C2C2" },
+]
+conds = [
+	# Special files
+	{ if = "orphan", text = "", fg = "#E6837A" },
+	{ if = "link", text = "", fg = "#8D8B82" },
+	{ if = "block", text = "", fg = "#DEB96B" },
+	{ if = "char", text = "", fg = "#DEB96B" },
+	{ if = "fifo", text = "", fg = "#DEB96B" },
+	{ if = "sock", text = "", fg = "#DEB96B" },
+	{ if = "sticky", text = "", fg = "#CC96CE" },
+	{ if = "dummy", text = "", fg = "#E6837A" },
+
+	# Fallback
+	{ if = "dir & hovered", text = "", fg = "#7CAEE4" },
+	{ if = "dir", text = "", fg = "#7CAEE4" },
+	{ if = "exec", text = "", fg = "#92BF7E" },
+	{ if = "!dir", text = "", fg = "#DCD8CF" },
+]
+
+# : }}}
