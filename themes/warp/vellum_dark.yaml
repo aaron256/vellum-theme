@@ -1,0 +1,27 @@
+# Vellum Dark — Vellum Terminal Color Scheme
+# https://github.com/aaron256/vellum-theme
+name: Vellum Dark
+accent: "#E2B76F"
+cursor: "#E2B76F"
+background: "#1C1D1B"
+foreground: "#DCD8CF"
+details: darker
+terminal_colors:
+  normal:
+    black: "#2A2C29"
+    red: "#E6837A"
+    green: "#92BF7E"
+    yellow: "#DEB96B"
+    blue: "#7CAEE4"
+    magenta: "#CC96CE"
+    cyan: "#68C2C2"
+    white: "#C9C5BC"
+  bright:
+    black: "#8D8B82"
+    red: "#F09A91"
+    green: "#A8D594"
+    yellow: "#EDD088"
+    blue: "#97C6F4"
+    magenta: "#DFADE3"
+    cyan: "#83D7D7"
+    white: "#EEEBE3"

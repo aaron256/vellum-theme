@@ -1,0 +1,23 @@
+{
+  "name": "Vellum Dark",
+  "background": "#1C1D1B",
+  "foreground": "#DCD8CF",
+  "cursorColor": "#E2B76F",
+  "selectionBackground": "#2C383C",
+  "black": "#2A2C29",
+  "red": "#E6837A",
+  "green": "#92BF7E",
+  "yellow": "#DEB96B",
+  "blue": "#7CAEE4",
+  "purple": "#CC96CE",
+  "cyan": "#68C2C2",
+  "white": "#C9C5BC",
+  "brightBlack": "#8D8B82",
+  "brightRed": "#F09A91",
+  "brightGreen": "#A8D594",
+  "brightYellow": "#EDD088",
+  "brightBlue": "#97C6F4",
+  "brightPurple": "#DFADE3",
+  "brightCyan": "#83D7D7",
+  "brightWhite": "#EEEBE3"
+}

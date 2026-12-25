@@ -1,0 +1,34 @@
+# Vellum Light — Vellum Terminal Color Scheme
+# https://github.com/aaron256/vellum-theme
+
+[colors.primary]
+background = "#F4F1EA"
+foreground = "#2B2A27"
+
+[colors.cursor]
+text = "#FAF8F3"
+cursor = "#8E5214"
+
+[colors.selection]
+text = "#2B2A27"
+background = "#D6E4E8"
+
+[colors.normal]
+black = "#2B2A27"
+red = "#AC3936"
+green = "#3E6D34"
+yellow = "#8A5D0B"
+blue = "#265F9A"
+magenta = "#86428A"
+cyan = "#1B6F78"
+white = "#DDD7CA"
+
+[colors.bright]
+black = "#69665E"
+red = "#902626"
+green = "#2C5824"
+yellow = "#724A05"
+blue = "#1A4B80"
+magenta = "#6D2E72"
+cyan = "#115962"
+white = "#FAF8F3"

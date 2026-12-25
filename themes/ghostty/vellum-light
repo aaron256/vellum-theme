@@ -1,0 +1,26 @@
+# Vellum Light — Vellum Terminal Color Scheme
+# https://github.com/aaron256/vellum-theme
+
+background = #F4F1EA
+foreground = #2B2A27
+cursor-color = #8E5214
+cursor-text = #FAF8F3
+selection-background = #D6E4E8
+selection-foreground = #2B2A27
+
+palette = 0=#2B2A27
+palette = 1=#AC3936
+palette = 2=#3E6D34
+palette = 3=#8A5D0B
+palette = 4=#265F9A
+palette = 5=#86428A
+palette = 6=#1B6F78
+palette = 7=#DDD7CA
+palette = 8=#69665E
+palette = 9=#902626
+palette = 10=#2C5824
+palette = 11=#724A05
+palette = 12=#1A4B80
+palette = 13=#6D2E72
+palette = 14=#115962
+palette = 15=#FAF8F3

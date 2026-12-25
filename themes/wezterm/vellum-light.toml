@@ -1,0 +1,48 @@
+# Vellum Light — Vellum Terminal Color Scheme
+# https://github.com/aaron256/vellum-theme
+
+[colors]
+foreground = "#2B2A27"
+background = "#F4F1EA"
+cursor_bg = "#8E5214"
+cursor_border = "#8E5214"
+cursor_fg = "#FAF8F3"
+selection_bg = "#D6E4E8"
+selection_fg = "#2B2A27"
+split = "#D6D0C4"
+ansi = [
+  "#2B2A27",
+  "#AC3936",
+  "#3E6D34",
+  "#8A5D0B",
+  "#265F9A",
+  "#86428A",
+  "#1B6F78",
+  "#DDD7CA",
+]
+brights = [
+  "#69665E",
+  "#902626",
+  "#2C5824",
+  "#724A05",
+  "#1A4B80",
+  "#6D2E72",
+  "#115962",
+  "#FAF8F3",
+]
+
+[colors.tab_bar]
+background = "#F4F1EA"
+
+[colors.tab_bar.active_tab]
+bg_color = "#EAE5DA"
+fg_color = "#2B2A27"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "#F4F1EA"
+fg_color = "#69665E"
+
+[metadata]
+name = "Vellum Light"
+author = "aaron256"
+origin_url = "https://github.com/aaron256/vellum-theme"
