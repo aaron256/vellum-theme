@@ -743,6 +743,338 @@ def build_yazi_tmtheme(v: dict) -> str:
 """
 
 
+def build_starship(variants: dict) -> str:
+    dark = variants["dark"]
+    light = variants["light"]
+
+    def palette_block(name: str, v: dict) -> str:
+        a = v["ansi"]
+        return f"""[palettes.{name}]
+fg = '{v["foreground"]}'
+muted = '{a["brightBlack"]}'
+gold = '{v["cursor"]}'
+red = '{a["red"]}'
+bright_red = '{a["brightRed"]}'
+green = '{a["green"]}'
+bright_green = '{a["brightGreen"]}'
+yellow = '{a["yellow"]}'
+bright_yellow = '{a["brightYellow"]}'
+blue = '{a["blue"]}'
+bright_blue = '{a["brightBlue"]}'
+purple = '{a["magenta"]}'
+bright_purple = '{a["brightMagenta"]}'
+cyan = '{a["cyan"]}'
+bright_cyan = '{a["brightCyan"]}'"""
+
+    body = r'''"$schema" = 'https://starship.rs/config-schema.json'
+
+# Vellum — Clean, background-free Starship prompt theme
+# https://github.com/aaron256/vellum-theme
+#
+# 配色切换 / Palette Selection:
+#   vellum_dark  — Vellum Dark 精确色值（默认，所有终端一致生效）
+#   vellum_light — Vellum Light 精确色值（浅色纸面背景）
+#   vellum_auto  — 映射终端 ANSI 16 色（随终端深浅主题自动切换）
+palette = 'vellum_dark'
+
+add_newline = true
+continuation_prompt = '[∙](muted) '
+
+format = """
+$os\
+($username$hostname [in](blue) )\
+$directory\
+$git_branch\
+$git_commit\
+$git_state\
+$git_status\
+$nodejs\
+$bun\
+$deno\
+$python\
+$conda\
+$rust\
+$golang\
+$c\
+$cpp\
+$java\
+$kotlin\
+$php\
+$haskell\
+$lua\
+$zig\
+$dotnet\
+$docker_context\
+$nix_shell\
+$container\
+$shlvl\
+$jobs\
+$cmd_duration\
+$status\
+$time\
+$line_break\
+$character"""
+
+# ── 身份与系统（默认仅在 SSH / Root 时显示，保持本机清爽）────────────────────
+[os]
+disabled = true
+style = 'muted'
+format = '[$symbol ]($style)'
+
+[os.symbols]
+Windows = ''
+Macos = '󰀵'
+Linux = '󰌽'
+Ubuntu = '󰕈'
+Debian = '󰣚'
+Arch = '󰣇'
+Fedora = '󰣛'
+Alpine = ''
+
+[username]
+show_always = false
+style_user = 'gold'
+style_root = 'bold bright_red'
+format = '[$user]($style)'
+
+[hostname]
+ssh_only = true
+style = 'muted'
+format = '[@$hostname]($style)'
+
+# ── 目录路径（高亮 Git 仓库根目录，弱化上层路径）─────────────────────────────
+[directory]
+style = 'bold blue'
+read_only = ' 󰌾'
+read_only_style = 'red'
+truncation_length = 3
+truncation_symbol = '…/'
+truncate_to_repo = false
+repo_root_style = 'bold bright_blue'
+before_repo_root_style = 'muted'
+format = '[$path]($style)[$read_only]($read_only_style)'
+repo_root_format = '[$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path](blue)[$read_only]($read_only_style)'
+
+# ── Git 信息（分支 + 括号内分色计数状态）────────────────────────────────────
+[git_branch]
+symbol = ''
+style = 'purple'
+truncation_length = 28
+truncation_symbol = '…'
+format = ' [on $symbol $branch(:$remote_branch)]($style)'
+
+[git_commit]
+style = 'muted'
+tag_disabled = false
+tag_symbol = ' 󰓹 '
+format = ' [at #$hash$tag]($style)'
+
+[git_state]
+style = 'bold gold'
+format = ' [$state( $progress_current/$progress_total)]($style)'
+
+[git_status]
+format = '([ \[](muted)$conflicted$staged$modified$renamed$deleted$untracked$stashed$ahead_behind[\]](muted))'
+conflicted = '[=$count](bold bright_red)'
+staged = '[+$count](green)'
+modified = '[!$count](yellow)'
+renamed = '[»$count](blue)'
+deleted = '[✘$count](red)'
+untracked = '[?$count](cyan)'
+stashed = '[*$count](muted)'
+ahead = '[⇡$count](bright_cyan)'
+behind = '[⇣$count](gold)'
+diverged = '[⇕⇡$ahead_count⇣$behind_count](red)'
+
+# ── 语言与运行环境（仅在对应项目中按需显示）──────────────────────────────────
+[nodejs]
+symbol = ''
+style = 'green'
+version_format = '${major}'
+format = ' [via $symbol( $version)]($style)'
+
+[bun]
+symbol = ''
+style = 'gold'
+version_format = '${raw}'
+format = ' [via $symbol( $version)]($style)'
+
+[deno]
+symbol = ''
+style = 'cyan'
+version_format = '${raw}'
+format = ' [via $symbol( $version)]($style)'
+
+[python]
+symbol = ''
+style = 'yellow'
+version_format = '${major}.${minor}'
+format = ' [via $symbol( $version)]($style)[( \($virtualenv\))](cyan)'
+
+[conda]
+symbol = ''
+style = 'cyan'
+ignore_base = false
+format = ' [via $symbol $environment]($style)'
+
+[rust]
+symbol = ''
+style = 'gold'
+version_format = '${raw}'
+format = ' [via $symbol( $version)]($style)'
+
+[golang]
+symbol = ''
+style = 'cyan'
+version_format = '${raw}'
+format = ' [via $symbol( $version)]($style)'
+
+[c]
+symbol = ''
+style = 'blue'
+version_format = '${raw}'
+format = ' [via $symbol( $version)]($style)'
+
+[cpp]
+disabled = false
+symbol = ''
+style = 'blue'
+version_format = '${raw}'
+format = ' [via $symbol( $version)]($style)'
+
+[java]
+symbol = ''
+style = 'red'
+version_format = '${raw}'
+format = ' [via $symbol( $version)]($style)'
+
+[kotlin]
+symbol = ''
+style = 'purple'
+version_format = '${raw}'
+format = ' [via $symbol( $version)]($style)'
+
+[php]
+symbol = ''
+style = 'purple'
+version_format = '${raw}'
+format = ' [via $symbol( $version)]($style)'
+
+[haskell]
+symbol = ''
+style = 'purple'
+version_format = '${raw}'
+format = ' [via $symbol( $version)]($style)'
+
+[lua]
+symbol = ''
+style = 'blue'
+version_format = '${raw}'
+format = ' [via $symbol( $version)]($style)'
+
+[zig]
+symbol = ''
+style = 'yellow'
+version_format = '${raw}'
+format = ' [via $symbol( $version)]($style)'
+
+[dotnet]
+symbol = ''
+style = 'purple'
+version_format = '${raw}'
+format = ' [via $symbol( $version)]($style)'
+
+[docker_context]
+symbol = ''
+style = 'blue'
+format = ' [via $symbol $context]($style)'
+
+[nix_shell]
+symbol = ''
+style = 'cyan'
+format = ' [via $symbol $state( \($name\))]($style)'
+
+[container]
+symbol = '󰏖'
+style = 'gold'
+format = ' [in $symbol $name]($style)'
+
+# ── 运行反馈与时间 ───────────────────────────────────────────────────────────
+[shlvl]
+disabled = false
+threshold = 2
+symbol = '󰆍'
+style = 'muted'
+format = ' [$symbol $shlvl]($style)'
+
+[jobs]
+symbol = '✦'
+style = 'blue'
+format = ' [$symbol( $number)]($style)'
+
+[cmd_duration]
+min_time = 1000
+show_milliseconds = false
+show_notifications = true
+min_time_to_notify = 45000
+style = 'gold'
+format = ' [took $duration]($style)'
+
+[status]
+disabled = false
+symbol = '✘'
+style = 'bright_red'
+format = ' [$symbol $status]($style)'
+
+[time]
+disabled = false
+time_format = '%T'
+style = 'muted'
+format = ' [$time]($style)'
+
+# ── 提示符 ───────────────────────────────────────────────────────────────────
+[line_break]
+disabled = false
+
+[character]
+success_symbol = '[❯](bold green)'
+error_symbol = '[❯](bold bright_red)'
+vimcmd_symbol = '[❮](bold gold)'
+vimcmd_replace_one_symbol = '[❮](bold purple)'
+vimcmd_replace_symbol = '[❮](bold purple)'
+vimcmd_visual_symbol = '[❮](bold cyan)'
+
+# ── Vellum 配色方案（Vellum Dark / Vellum Light / ANSI 自动跟随）──────────────
+'''
+
+    auto_block = """[palettes.vellum_auto]
+fg = 'white'
+muted = 'bright-black'
+gold = 'bright-yellow'
+red = 'red'
+bright_red = 'bright-red'
+green = 'green'
+bright_green = 'bright-green'
+yellow = 'yellow'
+bright_yellow = 'bright-yellow'
+blue = 'blue'
+bright_blue = 'bright-blue'
+purple = 'purple'
+bright_purple = 'bright-purple'
+cyan = 'cyan'
+bright_cyan = 'bright-cyan'
+"""
+
+    return (
+        body
+        + palette_block("vellum_dark", dark)
+        + "\n\n"
+        + palette_block("vellum_light", light)
+        + "\n\n"
+        + auto_block
+    )
+
+
 def verify_palette(data: dict) -> None:
     print("=== Contrast Verification (WCAG 2.1 & APCA Lc) ===")
     for variant_key, v in data["variants"].items():
@@ -812,6 +1144,10 @@ def main() -> None:
     write_text(
         THEMES_DIR / "windows-terminal" / "vellum-schemes.json",
         json.dumps(wt_schemes, indent=2) + "\n",
+    )
+    write_text(
+        THEMES_DIR / "starship" / "vellum.toml",
+        build_starship(data["variants"]),
     )
     print("\nAll terminal theme files generated successfully.")
 

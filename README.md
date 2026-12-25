@@ -2,7 +2,7 @@
 
 一套基于 **OKLCH 感知均匀色彩空间** 与 **WCAG 2.1 / APCA** 双重对比度校验的护眼终端配色方案，提供 **夜砚 Dark (`Vellum Dark`)** 与 **素纸 Light (`Vellum Light`)** 日夜双模式，兼顾长时间编码的视觉舒适度与高密度日志的清晰可读性。
 
-An eye-friendly, OKLCH-calibrated terminal color scheme pair (**Vellum Dark** & **Vellum Light**) engineered for prolonged reading comfort, crisp syntax separation, and verified WCAG / APCA contrast across 10 terminal emulators and Yazi.
+An eye-friendly, OKLCH-calibrated terminal color scheme pair (**Vellum Dark** & **Vellum Light**) engineered for prolonged reading comfort, crisp syntax separation, and verified WCAG / APCA contrast across 10 terminal emulators, Yazi, and Starship.
 
 ![Vellum Theme Preview](assets/preview.png)
 
@@ -59,6 +59,7 @@ An eye-friendly, OKLCH-calibrated terminal color scheme pair (**Vellum Dark** & 
 | **Foot** | [`themes/foot/vellum-dark.ini`](themes/foot/vellum-dark.ini) / [`vellum-light.ini`](themes/foot/vellum-light.ini) | 在 `foot.ini` 中 `include=/path/to/vellum-dark.ini` |
 | **Konsole** | [`themes/konsole/VellumDark.colorscheme`](themes/konsole/VellumDark.colorscheme) / [`VellumLight.colorscheme`](themes/konsole/VellumLight.colorscheme) | 复制到 `~/.local/share/konsole/` 并在 Profile 外观中启用 |
 | **Yazi** | [`themes/yazi/vellum-dark.yazi/`](themes/yazi/vellum-dark.yazi/) / [`vellum-light.yazi/`](themes/yazi/vellum-light.yazi/) | 复制到 `~/.config/yazi/flavors/`（Windows 为 `%APPDATA%\yazi\config\flavors\`），在 `theme.toml` 中设置 `[flavor]` `dark = "vellum-dark"` 与 `light = "vellum-light"`，即可跟随终端深浅色自动切换（含 `tmtheme.xml` 代码预览高亮） |
+| **Starship** | [`themes/starship/vellum.toml`](themes/starship/vellum.toml) | 复制到 `~/.config/starship.toml`（或将 `STARSHIP_CONFIG` 指向该文件）；无背景色、统一左对齐，内置 `vellum_dark`（默认）/ `vellum_light` / `vellum_auto`（跟随终端 ANSI 16 色）三套色板一键切换 |
 
 ### 配套字体推荐 / Companion Font
 
@@ -69,7 +70,7 @@ An eye-friendly, OKLCH-calibrated terminal color scheme pair (**Vellum Dark** & 
 只需修改根目录的 [`palette.json`](palette.json)，然后运行：
 
 ```bash
-python scripts/generate.py        # 重新生成全部 10 款终端配置并自动校验 WCAG / APCA
+python scripts/generate.py        # 重新生成全部终端、Yazi 与 Starship 配置并自动校验 WCAG / APCA
 python scripts/render_preview.py  # 重新渲染预览图（需 Pillow）
 ```
 
